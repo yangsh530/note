@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('学习笔记 - 列表')">
+</head>
+<body>
+<nav th:replace="fragments :: nav"></nav>
+<div id="toastContainer" class="toast-container">
+    <div class="toast toast-success" th:if="${success}" th:text="${success}"></div>
+    <div class="toast toast-error" th:if="${error}" th:text="${error}"></div>
+</div>
+<main class="container wide">
+
+    <header class="page-hero">
+        <div class="hero-copy">
+            <span class="hero-eyebrow">
+                <svg th:replace="fragments :: icSparkles"></svg>
+                我的知识库
+            </span>
+            <h1>学习笔记</h1>
+            <p class="hero-desc">记录、整理并沉淀你的每一次思考</p>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <span class="stat-icon stat-icon-indigo"><svg th:replace="fragments :: icFileText"></svg></span>
+                <div>
+                    <strong th:text="${page.total}">0</strong>
+                    <span>篇笔记</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon-cyan"><svg th:replace="fragments :: icLayers"></svg></span>
+                <div>
+                    <strong th:text="${#lists.size(categoryFlat)}">0</strong>
+                    <span>个分类</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-head">
+                <span class="sidebar-title">分类</span>
+                <a class="sidebar-manage" th:href="@{/categories}" title="分类管理" aria-label="分类管理">
+                    <svg th:replace="fragments :: icLayers"></svg>
+                </a>
+            </div>
+            <a class="cat-all" th:href="@{/}" th:classappend="${selectedCategoryId == null} ? 'active'">
+                <svg th:replace="fragments :: icFileText"></svg>
+                <span>全部笔记</span>
+            </a>
+            <div th:replace="list :: catNodes(${categoryTree})"></div>
+        </aside>
+
+        <section class="content">
+            <div class="toolbar">
+                <form method="get" th:action="@{/}" class="search-bar" autocomplete="off">
+                    <input type="hidden" name="categoryId" th:value="${selectedCategoryId}">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="搜索标题或正文" autocomplete="off">
+                    <button type="submit" class="btn search-btn" title="搜索" aria-label="搜索">
+                        <svg th:replace="fragments :: icSearch"></svg>
+                    </button>
+                </form>
+                <a th:href="@{/notes/new}" class="new-note-btn" title="新建笔记" aria-label="新建笔记">
+                    <svg th:replace="fragments :: icPlus"></svg>
+                </a>
+            </div>
+
+            <div class="table-scroll">
+                <table class="note-table">
+                    <thead>
+                    <tr>
+                        <th>标题</th>
+                        <th>分类</th>
+                        <th>更新时间</th>
+                        <th class="th-action">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="note : ${notes}">
+                        <td class="cell-title">
+                            <a class="note-title" th:href="@{'/notes/' + ${note.id}}">
+                                <span class="note-icon"><svg th:replace="fragments :: icFileText"></svg></span>
+                                <span th:text="${note.title}"></span>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="chip">
+                                <span class="chip-dot"></span>
+                                <span th:text="${note.categoryName}"></span>
+                            </span>
+                        </td>
+                        <td class="cell-date">
+                            <svg th:replace="fragments :: icClock"></svg>
+                            <span th:text="${note.updatedAtText}"></span>
+                        </td>
+                        <td class="actions">
+                            <a class="row-action" th:href="@{'/notes/' + ${note.id}}">
+                                <svg th:replace="fragments :: icEye"></svg>
+                                <span>查看</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(notes)}" class="empty-row">
+                        <td colspan="4" class="empty-cell">
+                            <div class="empty-state">
+                                <div class="empty-icon"><svg th:replace="fragments :: icInbox"></svg></div>
+                                <h3 th:text="${#strings.isEmpty(keyword)} ? '还没有笔记' : '没有找到匹配的笔记'">还没有笔记</h3>
+                                <p th:text="${#strings.isEmpty(keyword)} ? '写下第一篇笔记，开始积累你的知识库' : '换个关键词试试，或新建一篇笔记'">写下第一篇笔记，开始积累你的知识库</p>
+                                <a th:href="@{/notes/new}" class="btn btn-primary">
+                                    <svg th:replace="fragments :: icPlus"></svg>
+                                    <span>新建笔记</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" th:if="${page.total > 0}">
+                <span class="page-info"
+                      th:text="'共 ' + ${page.total} + ' 条 · 第 ' + ${page.page} + ' / ' + ${page.totalPages} + ' 页'"></span>
+                <div class="page-links">
+                    <a th:if="${page.hasPrevious()}"
+                       th:href="@{/(page=${page.page - 1}, categoryId=${selectedCategoryId}, keyword=${keyword})}">
+                        <svg th:replace="fragments :: icChevronLeft"></svg>
+                        <span>上一页</span>
+                    </a>
+                    <a th:if="${page.hasNext()}"
+                       th:href="@{/(page=${page.page + 1}, categoryId=${selectedCategoryId}, keyword=${keyword})}">
+                        <span>下一页</span>
+                        <svg th:replace="fragments :: icChevronRight"></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<ul th:fragment="catNodes(nodes)" class="cat-tree">
+    <li th:each="node : ${nodes}" class="cat-node"
+        th:style="'--cat-color:' + ${node.color != null ? node.color : '#6366f1'}">
+        <span class="cat-row">
+            <a th:href="@{/(categoryId=${node.id}, keyword=${keyword})}"
+               th:text="${node.name}"
+               th:classappend="${selectedCategoryId == node.id} ? 'active'"></a>
+            <span class="cat-count"
+                  th:if="${node.noteCount != null and node.noteCount > 0}"
+                  th:text="${node.noteCount}"></span>
+        </span>
+        <div th:if="${not #lists.isEmpty(node.children)}" th:replace="list :: catNodes(${node.children})"></div>
+    </li>
+</ul>
+<div id="confirmPopover" class="confirm-popover" hidden>
+    <div class="confirm-text" id="confirmText">确认删除？</div>
+    <div class="confirm-actions">
+        <button type="button" class="confirm-cancel">取消</button>
+        <button type="button" class="confirm-ok">删除</button>
+    </div>
+</div>
+<script th:src="@{/js/input-clear.js}"></script>
+<script th:src="@{/js/toast.js}"></script>
+<script th:src="@{/js/confirm.js}"></script>
+
+</body>
+</html>

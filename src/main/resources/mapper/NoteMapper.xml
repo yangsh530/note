@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yangsh.note.mapper.NoteMapper">
+
+    <resultMap id="noteResultMap" type="com.yangsh.note.model.Note">
+        <id property="id" column="id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="categoryName" column="category_name"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="baseColumns">n.id, n.category_id, n.title, n.content, n.created_at, n.updated_at</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO note (category_id, title, content)
+        VALUES (#{categoryId}, #{title}, #{content})
+    </insert>
+
+    <update id="update">
+        UPDATE note
+        SET category_id = #{categoryId},
+            title = #{title},
+            content = #{content}
+        WHERE id = #{id}
+    </update>
+
+    <select id="findById" resultMap="noteResultMap">
+        SELECT
+        <include refid="baseColumns"/>,
+        c.name AS category_name
+        FROM note n
+        JOIN category c ON c.id = n.category_id
+        WHERE n.id = #{id}
+    </select>
+
+    <sql id="searchConditions">
+        <where>
+            <if test="categoryId != null">
+                AND n.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (n.title LIKE CONCAT('%', #{keyword}, '%') OR n.content LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </sql>
+
+    <select id="search" resultMap="noteResultMap">
+        SELECT
+        <include refid="baseColumns"/>,
+        c.name AS category_name
+        FROM note n
+        JOIN category c ON c.id = n.category_id
+        <include refid="searchConditions"/>
+        ORDER BY n.updated_at DESC, n.id DESC
+    </select>
+
+    <select id="searchPage" resultMap="noteResultMap">
+        SELECT
+        <include refid="baseColumns"/>,
+        c.name AS category_name
+        FROM note n
+        JOIN category c ON c.id = n.category_id
+        <include refid="searchConditions"/>
+        ORDER BY n.updated_at DESC, n.id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countSearch" resultType="long">
+        SELECT COUNT(*)
+        FROM note n
+        JOIN category c ON c.id = n.category_id
+        <include refid="searchConditions"/>
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM note WHERE id = #{id}
+    </delete>
+
+    <select id="countByCategoryId" resultType="long">
+        SELECT COUNT(*) FROM note WHERE category_id = #{categoryId}
+    </select>
+</mapper>

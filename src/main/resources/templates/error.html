@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('出错了')">
+</head>
+<body>
+<nav th:replace="fragments :: nav"></nav>
+<main class="container error-container">
+    <div class="error-card">
+        <div class="error-icon"><svg th:replace="fragments :: icAlert"></svg></div>
+        <h1>出错了</h1>
+        <p class="error-desc" th:text="${message}">请求无效</p>
+        <a th:href="@{/}" class="btn btn-primary">
+            <svg th:replace="fragments :: icArrowLeft"></svg>
+            <span>返回首页</span>
+        </a>
+    </div>
+</main>
+</body>
+</html>

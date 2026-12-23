@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head(${pageTitle})">
+</head>
+<body>
+<nav th:replace="fragments :: nav"></nav>
+<div id="toastContainer" class="toast-container">
+    <div class="toast toast-error" th:if="${error}" th:text="${error}"></div>
+</div>
+<main class="container editor-container">
+    <div class="editor-page-head">
+        <div class="editor-page-title">
+            <div class="page-title-row">
+                <span class="page-icon page-icon-indigo"><svg th:replace="fragments :: icEdit"></svg></span>
+                <h1 th:text="${pageTitle}"></h1>
+            </div>
+            <p class="editor-page-desc">撰写 Markdown 内容，右侧实时预览展示效果</p>
+        </div>
+        <div th:replace="fragments :: backLink(${backUrl})"></div>
+    </div>
+
+    <form th:object="${noteForm}" method="post" th:action="${actionUrl}" class="note-form editor-form" autocomplete="off">
+        <input type="hidden" th:field="*{id}">
+        <section class="editor-card editor-meta-card">
+            <div class="form-stack">
+                <div class="form-field">
+                    <label for="title"><svg th:replace="fragments :: icType"></svg>标题</label>
+                    <input type="text" id="title" th:field="*{title}" maxlength="200" placeholder="笔记标题" autocomplete="off">
+                    <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                </div>
+                <div class="form-field">
+                    <label for="categoryToggle"><svg th:replace="fragments :: icFolder"></svg>分类</label>
+                    <div th:replace="fragments :: categorySelect('categoryToggle', 'categoryId', ${categories}, ${noteForm.categoryId}, '请选择分类', '', false)"></div>
+                    <span class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="editor-card editor-body-card">
+            <div class="editor-layout">
+                <div class="editor-pane">
+                    <div class="pane-head">
+                        <label for="content"><svg th:replace="fragments :: icEdit"></svg>内容（Markdown）</label>
+                        <span class="pane-badge">实时编辑</span>
+                    </div>
+                    <textarea id="content" th:field="*{content}" rows="24" autocomplete="off"
+                              placeholder="支持 Markdown 语法，右侧实时预览"></textarea>
+                    <span class="field-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></span>
+                    <div class="editor-statusbar">
+                        <span id="charCount">0 字</span>
+                        <span class="status-hint">支持 GFM 语法</span>
+                    </div>
+                </div>
+                <div class="preview-pane">
+                    <div class="pane-head">
+                        <label><svg th:replace="fragments :: icEye"></svg>预览</label>
+                        <span class="pane-badge pane-badge-live"><span class="live-dot"></span>实时</span>
+                    </div>
+                    <div id="preview" class="markdown-body preview-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="form-actions editor-actions">
+            <button type="submit" class="btn btn-primary">
+                <svg th:replace="fragments :: icSave"></svg>
+                <span>保存笔记</span>
+            </button>
+        </div>
+    </form>
+</main>
+<script th:src="@{/js/input-clear.js}"></script>
+<script th:src="@{/js/toast.js}"></script>
+<script th:src="@{/js/category-select.js}"></script>
+<script th:src="@{/vendor/highlight/highlight.min.js}"></script>
+<script th:src="@{/js/copy-code.js}"></script>
+<script th:src="@{/js/highlight-extensions.js}"></script>
+<script th:src="@{/js/editor.js}"></script>
+</body>
+</html>

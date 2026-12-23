@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('导入笔记')">
+</head>
+<body>
+<nav th:replace="fragments :: nav"></nav>
+<div id="toastContainer" class="toast-container">
+    <div class="toast toast-success" th:if="${success}" th:text="${success}"></div>
+    <div class="toast toast-error" th:if="${error}" th:text="${error}"></div>
+    <div class="toast toast-result" th:if="${importResult}">
+        <div>
+            成功导入 <b th:text="${importResult.imported}">0</b> 篇，
+            跳过 <b th:text="${importResult.skipped}">0</b> 篇。
+        </div>
+        <ul th:if="${not #lists.isEmpty(importResult.messages)}">
+            <li th:each="msg : ${importResult.messages}" th:text="${msg}"></li>
+        </ul>
+    </div>
+</div>
+<main class="container">
+    <div class="editor-page-head">
+        <div class="editor-page-title">
+            <div class="page-title-row">
+                <span class="page-icon page-icon-violet"><svg th:replace="fragments :: icUpload"></svg></span>
+                <h1>导入笔记</h1>
+            </div>
+            <p class="editor-page-desc">导入 Markdown 文件，并选择目标分类</p>
+        </div>
+        <div th:replace="fragments :: backLink(@{/})"></div>
+    </div>
+
+    <form method="post" th:action="@{/import}" enctype="multipart/form-data" class="import-form" autocomplete="off">
+        <div class="form-row">
+            <label for="files"><svg th:replace="fragments :: icFileText"></svg>选择文件（.md / .markdown / .txt，可多选）</label>
+            <div id="dropZone" class="drop-zone">
+                <input type="file" id="files" name="files" multiple accept=".md,.markdown,.txt" required>
+                <label for="files" class="drop-zone-label">
+                    <span class="drop-zone-icon"><svg th:replace="fragments :: icUpload"></svg></span>
+                    <span class="drop-zone-title">点击选择或拖拽文件到此处</span>
+                    <span class="drop-zone-hint">支持 .md / .markdown / .txt，可多选</span>
+                </label>
+            </div>
+            <ul id="fileList" class="file-list"></ul>
+        </div>
+        <div class="form-row">
+            <label for="categoryIdToggle"><svg th:replace="fragments :: icFolder"></svg>导入到分类</label>
+            <div th:replace="fragments :: categorySelect('categoryIdToggle', 'categoryId', ${categories}, ${#lists.isEmpty(categories) ? null : categories[0].id}, '请选择分类', '', false)"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <svg th:replace="fragments :: icUpload"></svg>
+            <span>开始导入</span>
+        </button>
+    </form>
+</main>
+<script th:src="@{/js/input-clear.js}"></script>
+<script th:src="@{/js/toast.js}"></script>
+<script th:src="@{/js/category-select.js}"></script>
+<script th:src="@{/js/drop-zone.js}"></script>
+</body>
+</html>

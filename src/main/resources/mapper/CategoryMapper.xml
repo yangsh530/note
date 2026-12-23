@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yangsh.note.mapper.CategoryMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO category (parent_id, name, sort_order, color)
+        VALUES (#{parentId}, #{name}, #{sortOrder}, #{color})
+    </insert>
+
+    <select id="findById" resultType="com.yangsh.note.model.Category">
+        SELECT id, parent_id, name, color, sort_order, created_at
+        FROM category
+        WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultType="com.yangsh.note.model.Category">
+        SELECT id, parent_id, name, color, sort_order, created_at
+        FROM category
+        ORDER BY sort_order, id
+    </select>
+
+    <select id="searchPage" resultType="com.yangsh.note.model.Category">
+        SELECT
+            c.id, c.parent_id, c.name, c.color, c.sort_order, c.created_at,
+            p.name AS parent_name
+        FROM category c
+        LEFT JOIN category p ON p.id = c.parent_id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND c.name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY c.sort_order, c.id
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countSearch" resultType="long">
+        SELECT COUNT(*)
+        FROM category
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="countByParentId" resultType="long">
+        SELECT COUNT(*) FROM category WHERE parent_id = #{parentId}
+    </select>
+
+    <update id="updateSortOrder">
+        UPDATE category SET sort_order = #{sortOrder} WHERE id = #{id}
+    </update>
+
+    <update id="updateColor">
+        UPDATE category SET color = #{color} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM category WHERE id = #{id}
+    </delete>
+</mapper>

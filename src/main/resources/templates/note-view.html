@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('笔记详情')">
+</head>
+<body>
+<nav th:replace="fragments :: nav"></nav>
+<main class="container view-container">
+    <section class="editor-card view-header-card">
+        <div class="view-head-row">
+            <div class="view-title-block">
+                <div class="view-title-row">
+                    <div th:replace="fragments :: backLink(@{/})"></div>
+                    <span class="page-icon page-icon-violet view-page-icon"><svg th:replace="fragments :: icFileText"></svg></span>
+                    <h1 th:text="${note.title}"></h1>
+                </div>
+                <div class="view-meta">
+                    <span class="meta-chip">
+                        <svg th:replace="fragments :: icFolder"></svg>
+                        <span th:text="${note.categoryName}"></span>
+                    </span>
+                    <span class="meta-chip">
+                        <svg th:replace="fragments :: icClock"></svg>
+                        <span th:text="${note.updatedAtText}"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="view-actions">
+                <a class="view-icon-action view-icon-edit" th:href="@{'/notes/' + ${note.id} + '/edit'}"
+                   title="编辑" aria-label="编辑笔记">
+                    <svg th:replace="fragments :: icEdit"></svg>
+                </a>
+                <a class="view-icon-action view-icon-download" th:href="@{'/notes/' + ${note.id} + '/download'}"
+                   title="下载" aria-label="下载笔记">
+                    <svg th:replace="fragments :: icDownload"></svg>
+                </a>
+                <form method="post" th:action="@{'/notes/' + ${note.id} + '/delete'}" class="inline-form"
+                      data-confirm="确认删除这篇笔记？">
+                    <button type="submit" class="view-icon-action view-icon-delete" title="删除" aria-label="删除笔记">
+                        <svg th:replace="fragments :: icTrash"></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <article class="editor-card markdown-body view-content" th:utext="${renderedHtml}"></article>
+</main>
+<div id="confirmPopover" class="confirm-popover" hidden>
+    <div class="confirm-text" id="confirmText">确认删除？</div>
+    <div class="confirm-actions">
+        <button type="button" class="confirm-cancel">取消</button>
+        <button type="button" class="confirm-ok">删除</button>
+    </div>
+</div>
+<script th:src="@{/js/confirm.js}"></script>
+<script th:src="@{/js/copy-code.js}"></script>
+<script th:src="@{/vendor/highlight/highlight.min.js}"></script>
+<script th:src="@{/js/highlight-extensions.js}"></script>
+<script>
+    (function () {
+        if (!window.hljs) {
+            return;
+        }
+        var blocks = document.querySelectorAll('.markdown-body pre code');
+        Array.prototype.forEach.call(blocks, function (block) {
+            hljs.highlightElement(block);
+        });
+    })();
+</script>
+</body>
+</html>
