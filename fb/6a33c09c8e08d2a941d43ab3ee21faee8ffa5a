@@ -1,0 +1,69 @@
+src/main/java/com/yangsh/note/controller/NoteController.java
+  s_31f93ceffa3724::t_a4a8ec6342eedb 22-23,28,38,79-80,84,110-111,113,132-133,135,140-145
+  s_31f93ceffa3724::t_f22645aecd3617 146-147
+src/test/java/com/yangsh/note/service/NoteServiceTest.java
+  s_31f93ceffa3724::t_915c9c72b76376 241-248,260-277
+  s_31f93ceffa3724::t_9cc702581f0823 249-259
+  s_31f93ceffa3724::t_52f5e51afcb425 24
+src/main/resources/static/css/style.css
+  s_31f93ceffa3724::t_b123cc1ec605ab 4537,4683
+  s_31f93ceffa3724::t_7143b83cd98c10 4629-4661
+  s_31f93ceffa3724::t_d71b6e41ac2b99 4532-4536,4538-4628,4662-4682,4684-4689
+docs/recent-preview-design.md
+  s_31f93ceffa3724::t_99b55a36e30f76 224,279-280
+  s_31f93ceffa3724::t_5590eb699fd5a0 124,138-139
+  s_31f93ceffa3724::t_fb702cb78b5025 1-2,4-12,15-38,40-55,57-66,68-74,76-86,88-115,117-123,125-137,140-144,146-148,150,162-179,183-184,187-188,191-192,194-196,198-215,217-218,220-223,225-232,234-239,241-244,246-253,255-262,273-278,281-289,291
+  s_31f93ceffa3724::t_68409227298cf1 13-14,39,56,67,75,87,116,145,149,151-161,180-182,185-186,189-190,193,197,216,219,233,240,245,254,263-272,290,292
+  s_31f93ceffa3724::t_9cca612fdc74f2 3
+src/main/resources/mapper/NoteMapper.xml
+  s_31f93ceffa3724::t_f9cbbb524cdd2a 42-54
+src/test/java/com/yangsh/note/controller/NoteControllerTest.java
+  s_31f93ceffa3724::t_89cb6142f046ac 11,16,34,44,139-159,162-163,166,168-205
+  s_31f93ceffa3724::t_9cc702581f0823 160-161,164-165,167
+  s_31f93ceffa3724::t_aaa348e3d2f606 206
+src/main/resources/templates/list.html
+  s_31f93ceffa3724::t_103b8dea90d6de 45-54
+  s_31f93ceffa3724::t_8021dd4fc69e57 42-44,55-67
+src/main/java/com/yangsh/note/controller/RecentNoteCookie.java
+  s_31f93ceffa3724::t_56519da307b995 79
+  s_31f93ceffa3724::t_fdfcd112685c95 16,22,45,59-69
+  s_31f93ceffa3724::t_62d580d8f87124 1-15,17-21,23-44,46-58,70-78,80-128
+src/main/java/com/yangsh/note/controller/HomeController.java
+  s_31f93ceffa3724::t_fdfcd112685c95 11,13,55-60
+  s_31f93ceffa3724::t_a4a8ec6342eedb 15-18,26,32-33,42-52
+  s_31f93ceffa3724::t_af67864aad187e 14,61
+src/main/java/com/yangsh/note/service/NoteService.java
+  s_31f93ceffa3724::t_f9cbbb524cdd2a 20,25,96-127
+  s_31f93ceffa3724::t_fdfcd112685c95 40
+  s_31f93ceffa3724::t_6741d3c9b8beff 128-129
+src/main/java/com/yangsh/note/mapper/NoteMapper.java
+  s_31f93ceffa3724::t_f9cbbb524cdd2a 18-19
+src/test/java/com/yangsh/note/controller/RecentNoteCookieTest.java
+  s_31f93ceffa3724::t_915c9c72b76376 1-34,36,38-39,41-54,57,60-65,81-97
+  s_31f93ceffa3724::t_9cc702581f0823 35,37,40,55-56,58-59,66-80
+src/test/java/com/yangsh/note/controller/HomeControllerTest.java
+  s_31f93ceffa3724::t_89cb6142f046ac 3,11,14-15,18-20,28,37,49-56,90-106,136-177
+  s_31f93ceffa3724::t_d1e45fef2f0896 26,29-30,32,107-135
+  s_31f93ceffa3724::t_2d1ee96b13f45f 178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb6a33c09c8e08d2a941d43ab3ee21faee8ffa5a",
+  "prompts": {},
+  "humans": {
+    "h_9af76acd077be9": {
+      "author": "shaoye <shaoye@tsign.cn>"
+    }
+  },
+  "sessions": {
+    "s_31f93ceffa3724": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0e2-b121-7010-8438-5fd4d80d5aa3",
+        "model": "glm-5.4"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    }
+  }
+}
