@@ -1,0 +1,26 @@
+src/main/resources/application.yml
+  h_9af76acd077be9 8-9
+docs/mvp-plan.md
+  s_15e01aa26ca889::t_8974b2d1cf2a13 10,36,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "17377812266e6949240d44aacf5210323ba447ec",
+  "prompts": {},
+  "humans": {
+    "h_9af76acd077be9": {
+      "author": "shaoye <shaoye@tsign.cn>"
+    }
+  },
+  "sessions": {
+    "s_15e01aa26ca889": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0d2-33f8-7e90-a2f1-5c942c58930a",
+        "model": "glm-5.4"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    }
+  }
+}
