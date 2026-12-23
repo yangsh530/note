@@ -39,6 +39,32 @@
 
     <div class="layout">
         <aside class="sidebar">
+            <section class="recent-notes" th:if="${not #lists.isEmpty(recentNotes)}">
+                <div class="sidebar-head">
+                    <span class="sidebar-title">最近预览</span>
+                    <div class="recent-head-actions">
+                        <span class="recent-count" th:text="${#lists.size(recentNotes)}"></span>
+                        <form method="post" th:action="@{/recent-notes/clear}" class="inline-form"
+                              data-confirm="确认清空最近预览记录？">
+                            <button type="submit" class="recent-clear" title="清空最近预览" aria-label="清空最近预览">
+                                <svg th:replace="fragments :: icTrash"></svg>
+                                <span>清空</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="recent-list">
+                    <a class="recent-item" th:each="note : ${recentNotes}"
+                       th:href="@{'/notes/' + ${note.id}}" th:title="${note.title}">
+                        <span class="recent-item-icon"><svg th:replace="fragments :: icFileText"></svg></span>
+                        <span class="recent-item-main">
+                            <span class="recent-item-title" th:text="${note.title}"></span>
+                            <span class="recent-item-category" th:text="${note.categoryName}"></span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+            <div class="sidebar-divider" th:if="${not #lists.isEmpty(recentNotes)}"></div>
             <div class="sidebar-head">
                 <span class="sidebar-title">分类</span>
                 <a class="sidebar-manage" th:href="@{/categories}" title="分类管理" aria-label="分类管理">

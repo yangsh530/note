@@ -17,10 +17,12 @@ import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -35,6 +37,7 @@ public class NoteService {
     private static final int MAX_TITLE_LENGTH = 200;
     private static final long MAX_IMPORT_FILE_SIZE = 20L * 1024 * 1024;
     private static final int PAGE_SIZE = 20;
+    private static final int MAX_RECENT_NOTES = 5;
 
     private final NoteMapper noteMapper;
     private final CategoryMapper categoryMapper;
@@ -88,6 +91,40 @@ public class NoteService {
 
     public long countDeleted() {
         return noteMapper.countDeleted();
+    }
+
+    /** 按 Cookie 中的顺序返回最近预览笔记，自动过滤不存在或已删除的笔记。 */
+    public List<Note> findRecentByIds(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return new ArrayList<>();
+        }
+        LinkedHashSet<Long> distinctIds = new LinkedHashSet<>();
+        for (Long id : ids) {
+            if (id != null) {
+                distinctIds.add(id);
+            }
+        }
+        List<Long> orderedIds = new ArrayList<>(distinctIds);
+        if (orderedIds.size() > MAX_RECENT_NOTES) {
+            orderedIds = orderedIds.subList(0, MAX_RECENT_NOTES);
+        }
+        if (orderedIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<Note> notes = noteMapper.findByIds(orderedIds);
+        Map<Long, Note> notesById = new HashMap<>();
+        for (Note note : notes) {
+            notesById.put(note.getId(), note);
+        }
+        List<Note> result = new ArrayList<>();
+        for (Long id : orderedIds) {
+            Note note = notesById.get(id);
+            if (note != null) {
+                result.add(note);
+            }
+        }
+        return result;
     }
 
     public void restore(Long id) {

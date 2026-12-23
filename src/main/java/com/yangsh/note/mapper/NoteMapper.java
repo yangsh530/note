@@ -15,6 +15,8 @@ public interface NoteMapper {
 
     Note findById(@Param("id") Long id);
 
+    List<Note> findByIds(@Param("ids") List<Long> ids);
+
     List<Note> search(@Param("keyword") String keyword, @Param("categoryId") Long categoryId);
 
     List<Note> findDeleted();

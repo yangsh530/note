@@ -4529,3 +4529,161 @@ p {
   background: #fecdd3;
   color: var(--g-red);
 }
+
+/* ============================================================
+   最近预览笔记
+   ============================================================ */
+.recent-notes {
+  margin-bottom: 0;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  margin: 0 -4px;
+  padding: 0 4px;
+  overflow-y: auto;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  color: #475569;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, transform .18s var(--ease-out);
+}
+
+.recent-item:hover {
+  background: linear-gradient(90deg, #eef2ff, #f5f3ff);
+  color: var(--brand-600);
+  transform: translateX(2px);
+}
+
+.recent-item-icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #94a3b8;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.recent-item-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.recent-item:hover .recent-item-icon {
+  background: #e0e7ff;
+  color: var(--brand-600);
+}
+
+.recent-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.recent-item-title {
+  overflow: hidden;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-item-category {
+  overflow: hidden;
+  color: #94a3b8;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-item:hover .recent-item-title {
+  color: var(--brand-600);
+}
+
+.recent-count {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recent-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.recent-clear svg {
+  width: 12px;
+  height: 12px;
+}
+
+.recent-clear:hover {
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: var(--g-red);
+}
+
+.sidebar-divider {
+  height: 1px;
+  margin: 14px 0;
+  background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+}
+
+.recent-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recent-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.recent-list::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 999px;
+}
+
+@media (max-width: 800px) {
+  .recent-notes {
+    margin-bottom: 0;
+  }
+
+  .recent-list {
+    max-height: 260px;
+  }
+}

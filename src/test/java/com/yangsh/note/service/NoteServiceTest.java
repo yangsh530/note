@@ -21,6 +21,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Arrays;
+import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -235,6 +236,43 @@ class NoteServiceTest {
         assertEquals(4L, noteService.countDeleted());
 
         verify(noteMapper).countDeleted();
+    }
+
+    @Test
+    void findRecentByIdsReturnsEmptyForEmptyInput() {
+        assertThat(noteService.findRecentByIds(Collections.emptyList())).isEmpty();
+
+        verify(noteMapper, never()).findByIds(any());
+    }
+
+    @Test
+    void findRecentByIdsLimitsInputToFive() {
+        List<Long> ids = Arrays.asList(1L, 2L, 3L, 4L, 5L, 6L);
+        when(noteMapper.findByIds(Arrays.asList(1L, 2L, 3L, 4L, 5L)))
+                .thenReturn(Collections.emptyList());
+
+        noteService.findRecentByIds(ids);
+
+        verify(noteMapper).findByIds(Arrays.asList(1L, 2L, 3L, 4L, 5L));
+    }
+
+    @Test
+    void findRecentByIdsPreservesCookieOrder() {
+        Note first = note(1L, "第一篇", "内容");
+        Note second = note(2L, "第二篇", "内容");
+        when(noteMapper.findByIds(Arrays.asList(1L, 2L))).thenReturn(Arrays.asList(second, first));
+
+        List<Note> result = noteService.findRecentByIds(Arrays.asList(1L, 2L));
+
+        assertThat(result).containsExactly(first, second);
+    }
+
+    @Test
+    void findRecentByIdsFiltersMissingNotes() {
+        Note first = note(1L, "第一篇", "内容");
+        when(noteMapper.findByIds(Arrays.asList(1L, 2L))).thenReturn(Collections.singletonList(first));
+
+        assertThat(noteService.findRecentByIds(Arrays.asList(1L, 2L))).containsExactly(first);
     }
 
     @Test

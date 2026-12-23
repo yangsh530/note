@@ -8,10 +8,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import javax.servlet.http.Cookie;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
@@ -29,6 +31,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
@@ -38,6 +41,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @WebMvcTest(controllers = NoteController.class)
+@Import(RecentNoteCookie.class)
 class NoteControllerTest {
 
     @Autowired
@@ -130,6 +134,74 @@ class NoteControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("note-view"))
                 .andExpect(model().attribute("renderedHtml", "<h1>内容</h1>"));
+    }
+
+    @Test
+    void viewRecordsNoteInRecentCookie() throws Exception {
+        when(noteService.get(1L)).thenReturn(note(1L, "标题", "# 内容"));
+        when(markdownRenderService.render("# 内容")).thenReturn("<h1>内容</h1>");
+
+        mockMvc.perform(get("/notes/1"))
+                .andExpect(status().isOk())
+                .andExpect(cookie().value("recentNotes", "1"));
+    }
+
+    @Test
+    void viewMovesRepeatedNoteToHead() throws Exception {
+        when(noteService.get(2L)).thenReturn(note(2L, "标题", "# 内容"));
+        when(markdownRenderService.render("# 内容")).thenReturn("<h1>内容</h1>");
+
+        mockMvc.perform(get("/notes/2").cookie(new Cookie("recentNotes", "1-2")))
+                .andExpect(status().isOk())
+                .andExpect(cookie().value("recentNotes", "2-1"));
+    }
+
+    @Test
+    void viewKeepsAtMostFiveRecentNotes() throws Exception {
+        when(noteService.get(6L)).thenReturn(note(6L, "标题", "# 内容"));
+        when(markdownRenderService.render("# 内容")).thenReturn("<h1>内容</h1>");
+
+        mockMvc.perform(get("/notes/6")
+                        .cookie(new Cookie("recentNotes", "1-2-3-4-5")))
+                .andExpect(status().isOk())
+                .andExpect(cookie().value("recentNotes", "6-1-2-3-4"));
+    }
+
+    @Test
+    void editPageDoesNotRecordRecentNote() throws Exception {
+        when(noteService.get(1L)).thenReturn(note(1L, "标题", "# 内容"));
+        when(categoryService.flatTree()).thenReturn(Collections.emptyList());
+
+        mockMvc.perform(get("/notes/1/edit").cookie(new Cookie("recentNotes", "5")))
+                .andExpect(status().isOk())
+                .andExpect(cookie().doesNotExist("recentNotes"));
+    }
+
+    @Test
+    void deleteRemovesNoteFromRecentCookie() throws Exception {
+        mockMvc.perform(post("/notes/1/delete").cookie(new Cookie("recentNotes", "1-2-3")))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(cookie().value("recentNotes", "2-3"));
+
+        verify(noteService).delete(1L);
+    }
+
+    @Test
+    void purgeRemovesNoteFromRecentCookie() throws Exception {
+        mockMvc.perform(post("/notes/1/purge").cookie(new Cookie("recentNotes", "1-2-3")))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(cookie().value("recentNotes", "2-3"));
+
+        verify(noteService).deletePermanently(1L);
+    }
+
+    @Test
+    void restoreDoesNotChangeRecentCookie() throws Exception {
+        mockMvc.perform(post("/notes/1/restore").cookie(new Cookie("recentNotes", "2-3")))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(cookie().doesNotExist("recentNotes"));
+
+        verify(noteService).restore(1L);
     }
 
     @Test

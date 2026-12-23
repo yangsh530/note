@@ -19,10 +19,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @Controller
 @RequestMapping("/notes")
@@ -32,6 +35,7 @@ public class NoteController {
     private final NoteService noteService;
     private final CategoryService categoryService;
     private final MarkdownRenderService markdownRenderService;
+    private final RecentNoteCookie recentNoteCookie;
 
     @GetMapping("/new")
     public String newNote(Model model) {
@@ -72,10 +76,12 @@ public class NoteController {
     }
 
     @GetMapping("/{id}")
-    public String view(@PathVariable Long id, Model model) {
+    public String view(@PathVariable Long id, Model model,
+                       HttpServletRequest request, HttpServletResponse response) {
         Note note = noteService.get(id);
         model.addAttribute("note", note);
         model.addAttribute("renderedHtml", markdownRenderService.render(note.getContent()));
+        recentNoteCookie.write(response, recentNoteCookie.push(recentNoteCookie.read(request), id));
         return "note-view";
     }
 
@@ -101,8 +107,10 @@ public class NoteController {
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes,
+                         HttpServletRequest request, HttpServletResponse response) {
         noteService.delete(id);
+        removeFromRecent(request, response, id);
         redirectAttributes.addFlashAttribute("success", "笔记已移入回收站");
         return "redirect:/";
     }
@@ -121,10 +129,20 @@ public class NoteController {
     }
 
     @PostMapping("/{id}/purge")
-    public String purge(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String purge(@PathVariable Long id, RedirectAttributes redirectAttributes,
+                        HttpServletRequest request, HttpServletResponse response) {
         noteService.deletePermanently(id);
+        removeFromRecent(request, response, id);
         redirectAttributes.addFlashAttribute("success", "笔记已彻底删除");
         return "redirect:/notes/recycle-bin";
+    }
+
+    private void removeFromRecent(HttpServletRequest request, HttpServletResponse response, Long id) {
+        List<Long> recentIds = recentNoteCookie.read(request);
+        List<Long> updatedIds = recentNoteCookie.remove(recentIds, id);
+        if (!updatedIds.equals(recentIds)) {
+            recentNoteCookie.write(response, updatedIds);
+        }
     }
 
     private void addEditModel(Model model, NoteForm form, String actionUrl, String pageTitle, String backUrl) {
