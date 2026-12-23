@@ -1,0 +1,28 @@
+src/test/java/com/yangsh/note/controller/CategoryControllerTest.java
+  s_31f93ceffa3724::t_c9df64384b9b89 73,75-92
+  s_31f93ceffa3724::t_265b3684c76e58 14,20,64-72
+  s_31f93ceffa3724::t_18434ab067e941 74
+src/main/resources/templates/fragments.html
+  s_31f93ceffa3724::t_7b2da88ced4c56 73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aaf80a2b4a4482d8675ef12773b10c685e04bb55",
+  "prompts": {},
+  "humans": {
+    "h_9af76acd077be9": {
+      "author": "shaoye <shaoye@tsign.cn>"
+    }
+  },
+  "sessions": {
+    "s_31f93ceffa3724": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0e2-b121-7010-8438-5fd4d80d5aa3",
+        "model": "glm-5.4"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    }
+  }
+}
