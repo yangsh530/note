@@ -1,0 +1,14 @@
+src/main/resources/application.yml
+  h_9af76acd077be9 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "456800c82587c5dac6559dd1ecb57944f8880d05",
+  "prompts": {},
+  "humans": {
+    "h_9af76acd077be9": {
+      "author": "shaoye <shaoye@tsign.cn>"
+    }
+  }
+}
