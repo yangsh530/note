@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('学习笔记 - 笔记回收站')">
+</head>
+<body>
+<nav th:replace="fragments :: nav"></nav>
+<div id="toastContainer" class="toast-container">
+    <div class="toast toast-success" th:if="${success}" th:text="${success}"></div>
+    <div class="toast toast-error" th:if="${error}" th:text="${error}"></div>
+</div>
+<main class="container recycle-container">
+    <div class="editor-page-head">
+        <div class="editor-page-title">
+            <div class="page-title-row">
+                <span class="page-icon page-icon-rose"><svg th:replace="fragments :: icTrash"></svg></span>
+                <h1>笔记回收站</h1>
+            </div>
+            <p class="editor-page-desc">恢复误删的笔记，或彻底删除不再需要的内容</p>
+        </div>
+        <div th:replace="fragments :: backLink(@{/})"></div>
+    </div>
+
+    <section class="editor-card recycle-card">
+        <div class="recycle-hint">
+            <svg th:replace="fragments :: icInfo"></svg>
+            <span>回收站中的笔记不会显示在笔记列表中，恢复后将重新出现在列表里</span>
+        </div>
+
+        <div class="table-scroll">
+            <table class="note-table">
+                <thead>
+                <tr>
+                    <th>标题</th>
+                    <th>分类</th>
+                    <th>删除时间</th>
+                    <th class="th-action">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="note : ${deletedNotes}">
+                    <td class="cell-title">
+                        <span class="note-title">
+                            <span class="note-icon"><svg th:replace="fragments :: icFileText"></svg></span>
+                            <span th:text="${note.title}"></span>
+                        </span>
+                    </td>
+                    <td>
+                        <span class="chip">
+                            <span class="chip-dot"></span>
+                            <span th:text="${note.categoryName}"></span>
+                        </span>
+                    </td>
+                    <td class="cell-date">
+                        <svg th:replace="fragments :: icClock"></svg>
+                        <span th:text="${note.deletedAtText}"></span>
+                    </td>
+                    <td class="actions">
+                        <div class="recycle-actions">
+                            <form method="post" th:action="@{'/notes/' + ${note.id} + '/restore'}" class="inline-form">
+                                <button type="submit" class="row-action" title="恢复笔记" aria-label="恢复笔记">
+                                    <svg th:replace="fragments :: icRestore"></svg>
+                                    <span>恢复</span>
+                                </button>
+                            </form>
+                            <form method="post" th:action="@{'/notes/' + ${note.id} + '/purge'}" class="inline-form"
+                                  data-confirm="彻底删除后无法恢复，确认删除这篇笔记？">
+                                <button type="submit" class="row-action row-action-danger" title="彻底删除" aria-label="彻底删除笔记">
+                                    <svg th:replace="fragments :: icTrash"></svg>
+                                    <span>彻底删除</span>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(deletedNotes)}" class="empty-row">
+                    <td colspan="4" class="empty-cell">
+                        <div class="empty-state">
+                            <div class="empty-icon"><svg th:replace="fragments :: icTrash"></svg></div>
+                            <h3>回收站是空的</h3>
+                            <p>删除的笔记会先进入回收站，可随时恢复或彻底删除</p>
+                            <a th:href="@{/}" class="btn btn-primary">
+                                <svg th:replace="fragments :: icArrowLeft"></svg>
+                                <span>返回笔记列表</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div id="confirmPopover" class="confirm-popover" hidden>
+    <div class="confirm-text" id="confirmText">确认删除？</div>
+    <div class="confirm-actions">
+        <button type="button" class="confirm-cancel">取消</button>
+        <button type="button" class="confirm-ok">删除</button>
+    </div>
+</div>
+<script th:src="@{/js/toast.js}"></script>
+<script th:src="@{/js/confirm.js}"></script>
+</body>
+</html>

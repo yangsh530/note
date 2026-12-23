@@ -79,6 +79,24 @@ public class NoteService {
 
     public void delete(Long id) {
         getRequired(id);
+        noteMapper.softDelete(id);
+    }
+
+    public List<Note> listDeleted() {
+        return noteMapper.findDeleted();
+    }
+
+    public long countDeleted() {
+        return noteMapper.countDeleted();
+    }
+
+    public void restore(Long id) {
+        getDeletedRequired(id);
+        noteMapper.restore(id);
+    }
+
+    public void deletePermanently(Long id) {
+        getDeletedRequired(id);
         noteMapper.deleteById(id);
     }
 
@@ -197,6 +215,22 @@ public class NoteService {
     }
 
     private Note getRequired(Long id) {
+        Note note = findNote(id);
+        if (note.isDeleted()) {
+            throw new IllegalArgumentException("笔记已在回收站中，请先恢复：" + id);
+        }
+        return note;
+    }
+
+    private Note getDeletedRequired(Long id) {
+        Note note = findNote(id);
+        if (!note.isDeleted()) {
+            throw new IllegalArgumentException("笔记不在回收站中：" + id);
+        }
+        return note;
+    }
+
+    private Note findNote(Long id) {
         Note note = noteMapper.findById(id);
         if (note == null) {
             throw new IllegalArgumentException("笔记不存在：" + id);

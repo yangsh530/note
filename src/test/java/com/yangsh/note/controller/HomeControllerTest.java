@@ -16,6 +16,8 @@ import static org.mockito.Mockito.isNull;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
@@ -46,6 +48,23 @@ class HomeControllerTest {
                 .andExpect(model().attributeDoesNotExist("selectedCategoryId"));
 
         verify(noteService).search(null, null, 1);
+    }
+
+    @Test
+    void listPageShowsRecycleBinCountInNav() throws Exception {
+        when(noteService.search(isNull(), isNull(), eq(1)))
+                .thenReturn(new PageResult<>(Collections.emptyList(), 0L, 1, 20));
+        when(noteService.countDeleted()).thenReturn(3L);
+        when(categoryService.tree()).thenReturn(Collections.emptyList());
+        when(categoryService.flatTree()).thenReturn(Collections.emptyList());
+
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("recycleBinCount", 3L))
+                .andExpect(content().string(containsString("page-menu-count")))
+                .andExpect(content().string(containsString(">3</span>")));
+
+        verify(noteService).countDeleted();
     }
 
     @Test

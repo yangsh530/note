@@ -34,7 +34,7 @@
                     <svg th:replace="fragments :: icDownload"></svg>
                 </a>
                 <form method="post" th:action="@{'/notes/' + ${note.id} + '/delete'}" class="inline-form"
-                      data-confirm="确认删除这篇笔记？">
+                      data-confirm="删除后将移入回收站，确认删除这篇笔记？">
                     <button type="submit" class="view-icon-action view-icon-delete" title="删除" aria-label="删除笔记">
                         <svg th:replace="fragments :: icTrash"></svg>
                     </button>

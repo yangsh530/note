@@ -29,6 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -163,8 +164,52 @@ class NoteControllerTest {
     void deleteRedirectsToList() throws Exception {
         mockMvc.perform(post("/notes/1/delete"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/"));
+                .andExpect(redirectedUrl("/"))
+                .andExpect(flash().attribute("success", "笔记已移入回收站"));
 
         verify(noteService).delete(1L);
+    }
+
+    @Test
+    void recycleBinPageListsDeletedNotes() throws Exception {
+        Note deleted = note(1L, "已删除笔记", "# 内容");
+        when(noteService.listDeleted()).thenReturn(Collections.singletonList(deleted));
+
+        mockMvc.perform(get("/notes/recycle-bin"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("recycle-bin"))
+                .andExpect(model().attribute("deletedNotes", Collections.singletonList(deleted)))
+                .andExpect(content().string(containsString("已删除笔记")))
+                .andExpect(content().string(containsString("彻底删除")));
+    }
+
+    @Test
+    void recycleBinPageShowsEmptyState() throws Exception {
+        when(noteService.listDeleted()).thenReturn(Collections.emptyList());
+
+        mockMvc.perform(get("/notes/recycle-bin"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("recycle-bin"))
+                .andExpect(content().string(containsString("回收站是空的")));
+    }
+
+    @Test
+    void restoreRedirectsToRecycleBin() throws Exception {
+        mockMvc.perform(post("/notes/1/restore"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/notes/recycle-bin"))
+                .andExpect(flash().attribute("success", "笔记已恢复"));
+
+        verify(noteService).restore(1L);
+    }
+
+    @Test
+    void purgeRedirectsToRecycleBin() throws Exception {
+        mockMvc.perform(post("/notes/1/purge"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/notes/recycle-bin"))
+                .andExpect(flash().attribute("success", "笔记已彻底删除"));
+
+        verify(noteService).deletePermanently(1L);
     }
 }

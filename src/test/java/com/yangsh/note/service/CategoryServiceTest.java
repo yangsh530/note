@@ -232,11 +232,38 @@ class CategoryServiceTest {
     void treeMarksReferencedCategoryAsNotDeletable() {
         when(categoryMapper.findAll()).thenReturn(Collections.singletonList(category(2, null, "Java")));
         when(noteMapper.countByCategoryId(2L)).thenReturn(1L);
+        when(noteMapper.countActiveByCategoryId(2L)).thenReturn(1L);
 
         List<Category> roots = categoryService.tree();
 
         assertFalse(roots.get(0).getDeletable());
         assertEquals(1L, roots.get(0).getNoteCount());
+    }
+
+    @Test
+    void treeCountsOnlyActiveNotesForDisplay() {
+        when(categoryMapper.findAll()).thenReturn(Collections.singletonList(category(2, null, "Java")));
+        when(noteMapper.countByCategoryId(2L)).thenReturn(3L);
+        when(noteMapper.countActiveByCategoryId(2L)).thenReturn(2L);
+
+        List<Category> roots = categoryService.tree();
+
+        assertEquals(2L, roots.get(0).getNoteCount());
+        assertFalse(roots.get(0).getDeletable());
+    }
+
+    @Test
+    void searchCountsOnlyActiveNotesForDisplay() {
+        Category category = category(3L, 1L, "Java");
+        when(categoryMapper.countSearch(isNull())).thenReturn(1L);
+        when(categoryMapper.searchPage(isNull(), eq(0), eq(20))).thenReturn(Collections.singletonList(category));
+        when(noteMapper.countByCategoryId(3L)).thenReturn(3L);
+        when(noteMapper.countActiveByCategoryId(3L)).thenReturn(2L);
+
+        PageResult<Category> result = categoryService.search(null, 1);
+
+        assertEquals(2L, result.getItems().get(0).getNoteCount());
+        assertFalse(result.getItems().get(0).getDeletable());
     }
 
     @Test

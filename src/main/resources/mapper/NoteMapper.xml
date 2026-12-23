@@ -9,11 +9,13 @@
         <result property="categoryName" column="category_name"/>
         <result property="title" column="title"/>
         <result property="content" column="content"/>
+        <result property="deleted" column="deleted"/>
         <result property="createdAt" column="created_at"/>
         <result property="updatedAt" column="updated_at"/>
+        <result property="deletedAt" column="deleted_at"/>
     </resultMap>
 
-    <sql id="baseColumns">n.id, n.category_id, n.title, n.content, n.created_at, n.updated_at</sql>
+    <sql id="baseColumns">n.id, n.category_id, n.title, n.content, n.deleted, n.created_at, n.updated_at, n.deleted_at</sql>
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO note (category_id, title, content)
@@ -39,6 +41,7 @@
 
     <sql id="searchConditions">
         <where>
+            n.deleted = 0
             <if test="categoryId != null">
                 AND n.category_id = #{categoryId}
             </if>
@@ -47,6 +50,20 @@
             </if>
         </where>
     </sql>
+
+    <select id="findDeleted" resultMap="noteResultMap">
+        SELECT
+        <include refid="baseColumns"/>,
+        c.name AS category_name
+        FROM note n
+        JOIN category c ON c.id = n.category_id
+        WHERE n.deleted = 1
+        ORDER BY n.deleted_at DESC, n.id DESC
+    </select>
+
+    <select id="countDeleted" resultType="long">
+        SELECT COUNT(*) FROM note WHERE deleted = 1
+    </select>
 
     <select id="search" resultMap="noteResultMap">
         SELECT
@@ -80,7 +97,27 @@
         DELETE FROM note WHERE id = #{id}
     </delete>
 
+    <update id="softDelete">
+        UPDATE note
+        SET deleted = 1,
+            deleted_at = NOW()
+        WHERE id = #{id}
+          AND deleted = 0
+    </update>
+
+    <update id="restore">
+        UPDATE note
+        SET deleted = 0,
+            deleted_at = NULL
+        WHERE id = #{id}
+          AND deleted = 1
+    </update>
+
     <select id="countByCategoryId" resultType="long">
         SELECT COUNT(*) FROM note WHERE category_id = #{categoryId}
+    </select>
+
+    <select id="countActiveByCategoryId" resultType="long">
+        SELECT COUNT(*) FROM note WHERE category_id = #{categoryId} AND deleted = 0
     </select>
 </mapper>

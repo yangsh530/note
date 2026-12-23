@@ -4369,3 +4369,163 @@ p {
     box-shadow: var(--shadow-sm);
   }
 }
+
+/* ============================================================
+   笔记回收站
+   ============================================================ */
+.recycle-container {
+  max-width: 1120px;
+}
+
+.recycle-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.recycle-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--g-card-border);
+  background: linear-gradient(90deg, #fff7ed, #fff1f2);
+  color: #9f1239;
+  font-size: 12.5px;
+}
+
+.recycle-hint svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--rose-500);
+}
+
+.recycle-card .table-scroll {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.recycle-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.recycle-actions form {
+  display: inline-flex;
+}
+
+.row-action-danger:hover {
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: var(--g-red);
+}
+
+@media (max-width: 640px) {
+  .recycle-card {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .recycle-hint {
+    margin-bottom: 12px;
+    border: 1px solid var(--g-card-border);
+    border-radius: 14px;
+  }
+
+  .recycle-card .table-scroll {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .recycle-card .note-table {
+    display: block;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .recycle-card .note-table thead {
+    display: none;
+  }
+
+  .recycle-card .note-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .recycle-card .note-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--g-card-border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .recycle-card .note-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .recycle-card .note-table td.actions {
+    text-align: left;
+  }
+
+  .recycle-card .note-table .recycle-actions {
+    justify-content: flex-start;
+  }
+
+  .recycle-card .note-table tr.empty-row {
+    display: block;
+    padding: 0;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .recycle-card .note-table tr.empty-row td {
+    display: block;
+  }
+}
+
+/* ---------- 导航回收站数量 ---------- */
+.page-menu-count {
+  min-width: 22px;
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-menu-count-active {
+  background: #ffe4e6;
+  color: var(--g-red);
+}
+
+.page-menu-item:hover .page-menu-count {
+  background: #e0e7ff;
+  color: var(--brand-600);
+}
+
+.page-menu-item:hover .page-menu-count-active {
+  background: #fecdd3;
+  color: var(--g-red);
+}

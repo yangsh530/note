@@ -17,6 +17,10 @@ public interface NoteMapper {
 
     List<Note> search(@Param("keyword") String keyword, @Param("categoryId") Long categoryId);
 
+    List<Note> findDeleted();
+
+    long countDeleted();
+
     List<Note> searchPage(@Param("keyword") String keyword,
                           @Param("categoryId") Long categoryId,
                           @Param("offset") int offset,
@@ -26,5 +30,11 @@ public interface NoteMapper {
 
     int deleteById(@Param("id") Long id);
 
+    int softDelete(@Param("id") Long id);
+
+    int restore(@Param("id") Long id);
+
     long countByCategoryId(@Param("categoryId") Long categoryId);
+
+    long countActiveByCategoryId(@Param("categoryId") Long categoryId);
 }

@@ -89,9 +89,9 @@ public class CategoryService {
         long total = categoryMapper.countSearch(trimmed);
         List<Category> items = categoryMapper.searchPage(trimmed, (currentPage - 1) * PAGE_SIZE, PAGE_SIZE);
         for (Category category : items) {
-            long noteCount = noteMapper.countByCategoryId(category.getId());
-            category.setNoteCount(noteCount);
-            category.setDeletable(noteCount == 0 && categoryMapper.countByParentId(category.getId()) == 0);
+            category.setNoteCount(noteMapper.countActiveByCategoryId(category.getId()));
+            category.setDeletable(noteMapper.countByCategoryId(category.getId()) == 0
+                    && categoryMapper.countByParentId(category.getId()) == 0);
         }
         return new PageResult<>(items, total, currentPage, PAGE_SIZE);
     }
@@ -173,9 +173,8 @@ public class CategoryService {
             children.sort(Comparator.comparingInt(this::sortOrder).thenComparing(Category::getId));
             setMoveFlags(children);
             c.setChildren(children);
-            long noteCount = noteMapper.countByCategoryId(c.getId());
-            c.setNoteCount(noteCount);
-            c.setDeletable(children.isEmpty() && noteCount == 0);
+            c.setNoteCount(noteMapper.countActiveByCategoryId(c.getId()));
+            c.setDeletable(children.isEmpty() && noteMapper.countByCategoryId(c.getId()) == 0);
         }
         List<Category> roots = all.stream()
                 .filter(c -> c.getParentId() == null || !containsId(all, c.getParentId()))

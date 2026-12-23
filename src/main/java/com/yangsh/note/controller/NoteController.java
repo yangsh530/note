@@ -103,8 +103,28 @@ public class NoteController {
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         noteService.delete(id);
-        redirectAttributes.addFlashAttribute("success", "已删除笔记");
+        redirectAttributes.addFlashAttribute("success", "笔记已移入回收站");
         return "redirect:/";
+    }
+
+    @GetMapping("/recycle-bin")
+    public String recycleBin(Model model) {
+        model.addAttribute("deletedNotes", noteService.listDeleted());
+        return "recycle-bin";
+    }
+
+    @PostMapping("/{id}/restore")
+    public String restore(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        noteService.restore(id);
+        redirectAttributes.addFlashAttribute("success", "笔记已恢复");
+        return "redirect:/notes/recycle-bin";
+    }
+
+    @PostMapping("/{id}/purge")
+    public String purge(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        noteService.deletePermanently(id);
+        redirectAttributes.addFlashAttribute("success", "笔记已彻底删除");
+        return "redirect:/notes/recycle-bin";
     }
 
     private void addEditModel(Model model, NoteForm form, String actionUrl, String pageTitle, String backUrl) {

@@ -2,6 +2,7 @@ package com.yangsh.note.controller;
 
 import com.yangsh.note.model.Category;
 import com.yangsh.note.service.CategoryService;
+import com.yangsh.note.service.NoteService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -26,6 +27,9 @@ class CategoryControllerTest {
 
     @MockBean
     private CategoryService categoryService;
+
+    @MockBean
+    private NoteService noteService;
 
     @Autowired
     private MockMvc mockMvc;

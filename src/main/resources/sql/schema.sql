@@ -15,9 +15,12 @@ CREATE TABLE IF NOT EXISTS note (
   category_id BIGINT NOT NULL,
   title VARCHAR(200) NOT NULL,
   content MEDIUMTEXT NOT NULL,
+  deleted TINYINT(1) NOT NULL DEFAULT 0,
+  deleted_at DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_note_category (category_id),
-  KEY idx_note_updated (updated_at)
+  KEY idx_note_updated (updated_at),
+  KEY idx_note_deleted (deleted)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

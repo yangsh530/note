@@ -197,10 +197,88 @@ class NoteServiceTest {
     }
 
     @Test
-    void deleteRemovesExistingNote() {
+    void deleteMovesExistingNoteToRecycleBin() {
         when(noteMapper.findById(3L)).thenReturn(note(3L, "t", "c"));
+
         noteService.delete(3L);
+
+        verify(noteMapper).softDelete(3L);
+        verify(noteMapper, never()).deleteById(any(Long.class));
+    }
+
+    @Test
+    void deleteRejectsNoteAlreadyInRecycleBin() {
+        Note deleted = note(3L, "t", "c");
+        deleted.setDeleted(true);
+        when(noteMapper.findById(3L)).thenReturn(deleted);
+
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> noteService.delete(3L));
+
+        assertEquals("笔记已在回收站中，请先恢复：3", e.getMessage());
+        verify(noteMapper, never()).softDelete(any(Long.class));
+    }
+
+    @Test
+    void listDeletedReturnsDeletedNotes() {
+        when(noteMapper.findDeleted()).thenReturn(Collections.emptyList());
+
+        noteService.listDeleted();
+
+        verify(noteMapper).findDeleted();
+    }
+
+    @Test
+    void countDeletedReturnsMapperCount() {
+        when(noteMapper.countDeleted()).thenReturn(4L);
+
+        assertEquals(4L, noteService.countDeleted());
+
+        verify(noteMapper).countDeleted();
+    }
+
+    @Test
+    void restoreReturnsDeletedNote() {
+        Note deleted = note(3L, "t", "c");
+        deleted.setDeleted(true);
+        when(noteMapper.findById(3L)).thenReturn(deleted);
+
+        noteService.restore(3L);
+
+        verify(noteMapper).restore(3L);
+    }
+
+    @Test
+    void restoreRejectsActiveNote() {
+        when(noteMapper.findById(3L)).thenReturn(note(3L, "t", "c"));
+
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> noteService.restore(3L));
+
+        assertEquals("笔记不在回收站中：3", e.getMessage());
+        verify(noteMapper, never()).restore(any(Long.class));
+    }
+
+    @Test
+    void deletePermanentlyRemovesDeletedNote() {
+        Note deleted = note(3L, "t", "c");
+        deleted.setDeleted(true);
+        when(noteMapper.findById(3L)).thenReturn(deleted);
+
+        noteService.deletePermanently(3L);
+
         verify(noteMapper).deleteById(3L);
+    }
+
+    @Test
+    void deletePermanentlyRejectsActiveNote() {
+        when(noteMapper.findById(3L)).thenReturn(note(3L, "t", "c"));
+
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> noteService.deletePermanently(3L));
+
+        assertEquals("笔记不在回收站中：3", e.getMessage());
+        verify(noteMapper, never()).deleteById(any(Long.class));
     }
 
     @Test

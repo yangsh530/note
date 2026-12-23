@@ -1,6 +1,7 @@
 package com.yangsh.note.controller;
 
 import com.yangsh.note.service.MarkdownRenderService;
+import com.yangsh.note.service.NoteService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -25,6 +26,9 @@ class PreviewControllerTest {
 
     @MockBean
     private MarkdownRenderService markdownRenderService;
+
+    @MockBean
+    private NoteService noteService;
 
     @Test
     void previewEmptyBodyReturnsOk() throws Exception {
