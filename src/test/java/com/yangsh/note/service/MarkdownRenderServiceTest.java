@@ -38,6 +38,12 @@ class MarkdownRenderServiceTest {
     }
 
     @Test
+    void rendersGroovyCodeBlockWithLanguageClass() {
+        String html = service.render("```groovy\ndef name = 'Groovy'\n```");
+        assertThat(html).contains("<pre><code class=\"language-groovy\">").contains("def name");
+    }
+
+    @Test
     void rendersSafeColorSpan() {
         String html = service.render("<span style=\"color:red\">红色文字</span>");
         assertThat(html).contains("<span style=\"color:red\">红色文字</span>");
