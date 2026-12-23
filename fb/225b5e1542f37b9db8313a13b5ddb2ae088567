@@ -1,0 +1,157 @@
+.gitignore
+  s_2bc8740dfc40af::t_7b484748626598 1-4
+docs/mvp-plan.md
+  s_2bc8740dfc40af::t_c4e0e5bd3b5d8e 1-48
+pom.xml
+  s_81dc7b784feb81::t_9a30e076f3440a 1-85
+src/main/java/com/yangsh/note/NoteApplication.java
+  s_81dc7b784feb81::t_3e61935f943b04 1-12
+src/main/java/com/yangsh/note/config/CategorySchemaMigrator.java
+  s_6a6a27c5396ba4::t_2289ad370851df 1-57
+src/main/java/com/yangsh/note/controller/CategoryController.java
+  s_6a6a27c5396ba4::t_852189e42dcf57 1-90
+src/main/java/com/yangsh/note/controller/GlobalExceptionHandler.java
+  s_81dc7b784feb81::t_7f9f66c91d798f 1-18
+src/main/java/com/yangsh/note/controller/HomeController.java
+  s_2bc8740dfc40af::t_129dfd294522d9 1-34
+src/main/java/com/yangsh/note/controller/ImportController.java
+  s_81dc7b784feb81::t_b0580383df0e05 1-42
+src/main/java/com/yangsh/note/controller/NoteController.java
+  s_81dc7b784feb81::t_35c99fb105c492 1-127
+src/main/java/com/yangsh/note/controller/PreviewController.java
+  s_81dc7b784feb81::t_6fd87f0f40f505 1-22
+src/main/java/com/yangsh/note/form/NoteForm.java
+  s_81dc7b784feb81::t_4941a77c227a35 1-23
+src/main/java/com/yangsh/note/mapper/CategoryMapper.java
+  s_6a6a27c5396ba4::t_d43937841ae892 1-31
+src/main/java/com/yangsh/note/mapper/NoteMapper.java
+  s_2bc8740dfc40af::t_0b78309447f4a8 1-30
+src/main/java/com/yangsh/note/model/Category.java
+  s_6a6a27c5396ba4::t_1eb9e6493d3801 1-36
+src/main/java/com/yangsh/note/model/ImportResult.java
+  s_81dc7b784feb81::t_8a64c2cbe1c541 1-23
+src/main/java/com/yangsh/note/model/Note.java
+  s_81dc7b784feb81::t_e739ff5c89b276 1-24
+src/main/java/com/yangsh/note/model/PageResult.java
+  s_2bc8740dfc40af::t_25f1cd0a53f218 1-28
+src/main/java/com/yangsh/note/service/CategoryService.java
+  s_6a6a27c5396ba4::t_4a5a7e2f01319e 1-249
+src/main/java/com/yangsh/note/service/MarkdownRenderService.java
+  s_2bc8740dfc40af::t_4c6ff680f60c9d 1-81
+src/main/java/com/yangsh/note/service/NoteService.java
+  s_2bc8740dfc40af::t_d4d48b861c7a1e 1-238
+src/main/resources/application.yml
+  s_2bc8740dfc40af::t_de950980220a6c 1-34
+src/main/resources/mapper/CategoryMapper.xml
+  s_6a6a27c5396ba4::t_3d895041073a69 1-63
+src/main/resources/mapper/NoteMapper.xml
+  s_2bc8740dfc40af::t_dcf9e460fa13ab 1-86
+src/main/resources/static/css/style.css
+  s_e6fe337d77277a::t_553fb1c915d6cc 1-4371
+src/main/resources/static/js/category-color.js
+  s_6a6a27c5396ba4::t_82712d994d5b68 1-18
+src/main/resources/static/js/category-select.js
+  s_0a385a798fbc40::t_faa87c774ab5a6 1-141
+src/main/resources/static/js/confirm.js
+  s_81dc7b784feb81::t_8fa40ef576a8b7 1-67
+src/main/resources/static/js/copy-code.js
+  s_81dc7b784feb81::t_3767bb53584c9a 1-74
+src/main/resources/static/js/drop-zone.js
+  s_6a6a27c5396ba4::t_9570a120fa06e4 1-77
+src/main/resources/static/js/editor.js
+  s_6a6a27c5396ba4::t_2d23a9484c3817 1-59
+src/main/resources/static/js/highlight-extensions.js
+  s_e6fe337d77277a::t_2ee301c2a879d8 1-28
+src/main/resources/static/js/input-clear.js
+  s_81dc7b784feb81::t_bb7af3a6aed4f7 1-81
+src/main/resources/static/js/nav-menu.js
+  s_0a385a798fbc40::t_70dc02e054c402 1-31
+src/main/resources/static/js/scroll-effects.js
+  s_e6fe337d77277a::t_779c5d557cb92f 1-89
+src/main/resources/static/js/toast.js
+  s_81dc7b784feb81::t_7df531b77c0086 1-30
+src/main/resources/static/vendor/highlight/highlight.min.js
+  s_81dc7b784feb81::t_fbba7b3856686e 1-1213
+src/main/resources/static/vendor/highlight/styles/github-dark.min.css
+  s_81dc7b784feb81::t_f1c5beea1e268f 1-10
+src/main/resources/static/vendor/highlight/styles/github-light.min.css
+  s_81dc7b784feb81::t_28e2afe31567eb 1-10
+src/main/resources/templates/category-manager.html
+  s_6a6a27c5396ba4::t_80eae113c74e4d 1-134
+src/main/resources/templates/error.html
+  s_6a6a27c5396ba4::t_d0a4a73dbbfdd5 1-19
+src/main/resources/templates/fragments.html
+  s_e6fe337d77277a::t_f11096a140d1bc 1-210
+src/main/resources/templates/import.html
+  s_6a6a27c5396ba4::t_c377087bf1f19d 1-60
+src/main/resources/templates/list.html
+  s_6a6a27c5396ba4::t_872f99bdfb45d8 1-167
+src/main/resources/templates/note-edit.html
+  s_6a6a27c5396ba4::t_a8c82df33f5636 1-80
+src/main/resources/templates/note-view.html
+  s_6a6a27c5396ba4::t_335f99567fd831 1-70
+src/test/java/com/yangsh/note/controller/CategoryControllerTest.java
+  s_6a6a27c5396ba4::t_7505886d08021d 1-134
+src/test/java/com/yangsh/note/controller/HomeControllerTest.java
+  s_2bc8740dfc40af::t_1c5c401e548229 1-64
+src/test/java/com/yangsh/note/controller/ImportControllerTest.java
+  s_81dc7b784feb81::t_285c889eb083e1 1-62
+src/test/java/com/yangsh/note/controller/NoteControllerTest.java
+  s_81dc7b784feb81::t_bab8ecefe6a21b 1-170
+src/test/java/com/yangsh/note/controller/PreviewControllerTest.java
+  s_81dc7b784feb81::t_db651fe43902a0 1-50
+src/test/java/com/yangsh/note/service/CategoryServiceTest.java
+  s_6a6a27c5396ba4::t_6e0f606eb3ca80 1-375
+src/test/java/com/yangsh/note/service/MarkdownRenderServiceTest.java
+  s_2bc8740dfc40af::t_11ef75c30221ec 1-79
+src/test/java/com/yangsh/note/service/NoteServiceTest.java
+  s_2bc8740dfc40af::t_ed4c2e8ab8f9b4 1-371
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb225b5e1542f37b9db8313a13b5ddb2ae088567",
+  "prompts": {},
+  "sessions": {
+    "s_0a385a798fbc40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bd8-c40b-7e52-a1ef-78b113a79b5c",
+        "model": "glm-5.3-flash"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    },
+    "s_2bc8740dfc40af": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2942a-ae9d-7ad2-a0f9-869c24b56879",
+        "model": "glm-5.3-flash"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    },
+    "s_6a6a27c5396ba4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c7a-fdfb-7790-930c-359423e8b3b5",
+        "model": "glm-5.4"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    },
+    "s_81dc7b784feb81": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29207-a420-7de2-a7e7-0a57d15d07a0",
+        "model": "glm-5.3-flash"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    },
+    "s_e6fe337d77277a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29dc5-c87f-7322-9847-070c20dce9c6",
+        "model": "glm-5.4"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    }
+  }
+}
