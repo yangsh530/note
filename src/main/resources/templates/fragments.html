@@ -70,7 +70,8 @@
         <ul class="cat-select-list" role="listbox">
             <li th:if="${!#strings.isEmpty(emptyLabel)}"
                 role="option"
-                th:attr="data-value='', data-name=${emptyLabel}, data-search=${emptyLabel}">
+                data-value=""
+                th:attr="data-name=${emptyLabel}, data-search=${emptyLabel}">
                 <span class="cat-option-dot cat-option-dot-empty"></span>
                 <span th:text="${emptyLabel}"></span>
             </li>

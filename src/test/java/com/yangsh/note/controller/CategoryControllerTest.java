@@ -11,11 +11,13 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Collections;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -57,6 +59,35 @@ class CategoryControllerTest {
                 .andExpect(view().name("category-manager"));
 
         verify(categoryService).managerTree("");
+    }
+
+    @Test
+    void managerRendersTopLevelOptionWithEmptyValue() throws Exception {
+        when(categoryService.managerTree("")).thenReturn(Collections.emptyList());
+        when(categoryService.flatTree()).thenReturn(Collections.emptyList());
+
+        mockMvc.perform(get("/categories"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("顶级分类")))
+                .andExpect(content().string(containsString("data-value=\"\"")));
+    }
+
+    @Test
+    void createTopLevelWithEmptyParentId() throws Exception {
+        mockMvc.perform(post("/categories")
+                        .param("name", "编程相关")
+                        .param("parentId", ""))
+                .andExpect(status().is3xxRedirection());
+
+        verify(categoryService).create("编程相关", null);
+    }
+
+    @Test
+    void createTopLevelWithoutParentId() throws Exception {
+        mockMvc.perform(post("/categories").param("name", "编程相关"))
+                .andExpect(status().is3xxRedirection());
+
+        verify(categoryService).create("编程相关", null);
     }
 
     @Test
