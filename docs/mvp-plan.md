@@ -7,7 +7,7 @@
 
 ## 技术方案与数据模型
 - 技术栈：Java 8 + Spring Boot 2.7.18 + Maven 单模块；Thymeleaf 服务端渲染 + 原生 JS/CSS（无前端构建）；MyBatis 2.3.2（XML Mapper）；MySQL Connector/J 9.5.0；Markdown 渲染用 flexmark 0.62.2（GFM 表格/围栏代码）。
-- 配置：监听 127.0.0.1:7070；数据源从环境变量读取（DB_USERNAME 默认 root、DB_PASSWORD 默认空，密码不落代码）；启动时执行 sql/schema.sql（CREATE TABLE IF NOT EXISTS + INSERT IGNORE 默认分类「未分类」）；上传限制单文件 20MB。
+- 配置：监听 127.0.0.1:7070；数据源账号从环境变量读取（DB_USERNAME 默认 root、DB_PASSWORD 默认 A123456）；启动时执行 sql/schema.sql（CREATE TABLE IF NOT EXISTS + INSERT IGNORE 默认分类「未分类」）；上传限制单文件 20MB。
 - 表结构（utf8mb4）：
   - category：id、name（唯一）、sort_order、created_at
   - note：id、category_id、title（≤200）、content（MEDIUMTEXT）、created_at、updated_at；索引 category_id、updated_at
@@ -33,13 +33,13 @@
 ## 假设与默认
 - 单用户本机使用，无登录与权限控制，仅绑定 127.0.0.1。
 - 需提前创建数据库：CREATE DATABASE IF NOT EXISTS note DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-- 数据库连接信息由用户直接配置在 application.yml（用户选择的方式）；如需更安全可改用环境变量 DB_USERNAME/DB_PASSWORD 注入。
+- 数据库账号默认从环境变量 DB_USERNAME/DB_PASSWORD 读取，未设置时回落到 application.yml 中的默认值（root / A123456）。
 - MVP 不含分页、标签、附件、版本历史、回收站、全文索引；笔记全量按更新时间倒序展示。
 
 ## 运行方式
 1. 创建数据库（如尚未创建）：
    mysql -uroot -p -e "CREATE DATABASE IF NOT EXISTS note DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-2. 配置数据库账号：直接在 src/main/resources/application.yml 中填写 username/password（当前项目即采用此方式）；也可通过环境变量 DB_USERNAME/DB_PASSWORD 覆盖。
+2. 配置数据库账号：默认读取环境变量 DB_USERNAME / DB_PASSWORD；未设置时使用 application.yml 中的默认值（root / A123456），可直接修改默认值。
 3. 启动：
    mvn spring-boot:run
 4. 浏览器访问 http://127.0.0.1:7070
