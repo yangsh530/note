@@ -1,0 +1,28 @@
+src/test/java/com/yangsh/note/HighlightLanguageTest.java
+  s_31f93ceffa3724::t_81b1c64a80cd68 1-35
+src/main/resources/templates/note-edit.html
+  s_31f93ceffa3724::t_dcbe25e168df63 76
+src/main/resources/templates/note-view.html
+  s_31f93ceffa3724::t_74fe2a150f8d37 57
+src/test/java/com/yangsh/note/service/MarkdownRenderServiceTest.java
+  s_31f93ceffa3724::t_81b1c64a80cd68 41-45
+  s_31f93ceffa3724::t_cbf70ee949855d 40
+src/main/resources/static/vendor/highlight/languages/groovy.min.js
+  s_31f93ceffa3724::t_e06d8131d276c9 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "64fb87331597f1bf7ddf1b4ae7bbb917813cfedf",
+  "prompts": {},
+  "sessions": {
+    "s_31f93ceffa3724": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0e2-b121-7010-8438-5fd4d80d5aa3",
+        "model": "glm-5.4"
+      },
+      "human_author": "shaoye <shaoye@tsign.cn>"
+    }
+  }
+}
